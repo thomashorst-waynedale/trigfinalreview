@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trig Final Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--stage:#1d1846;--stage2:#2a2363;--card:#fff;--ink:#17133a;--muted:#6b6790;--soft:#f1effa;--edge:#d8d4ef;--r:#e5484d;--b:#3e63dd;--y:#f2a516;--g:#2f9e63;--gold:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,var(--stage2),var(--stage) 60%) fixed;color:#fff;font:17px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em;margin-right:auto;background:none;border:0;color:#fff;padding:0}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.hero{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 6px 0 rgba(0,0,0,.25);margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.hero h1{margin:0 0 6px;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:0;color:var(--muted)}
+.big{width:120px;height:120px;position:relative}
+.big svg{width:100%;height:100%;transform:rotate(-90deg)}
+.big circle{fill:none;stroke-width:12}
+.big .bg{stroke:var(--soft)}.big .fg{stroke:var(--g);stroke-linecap:round}
+.big span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:800;font-size:24px;line-height:1.1}
+.big small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.topic{background:var(--card);color:var(--ink);border:0;border-radius:16px;padding:16px 18px;text-align:left;display:grid;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .15s}
+.topic:hover{transform:translateY(-2px)}
+.topic .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.topic b{font-size:18px}
+.topic .fin{font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b);border-radius:99px}
+.topic.m .bar i{background:var(--g)}
+.badge{font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:99px;padding:2px 9px}
+.mixed{background:var(--gold);color:var(--ink);border:0;border-radius:16px;padding:16px 18px;font-weight:800;font-size:18px;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.22);margin-bottom:12px;width:100%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mixed span{font-weight:500;font-size:14px}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(18px,3.5vw,32px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.qh em{font-style:normal;color:var(--b)}
+.q{font-weight:700;font-size:clamp(21px,3vw,30px);line-height:1.3;letter-spacing:-.01em;margin-bottom:18px}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.c{border:2px solid var(--edge);background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;font-weight:700;font-size:20px;text-align:left;display:flex;gap:12px;align-items:center;min-height:62px}
+.c:hover:not(:disabled){border-color:var(--b);background:#f6f8ff}
+.c .k{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:14px;color:var(--muted);flex:none}
+.c.bad{border-color:var(--r);background:#fdecec;opacity:.75}
+.c.good{border-color:var(--g);background:#e6f6ee}
+.c:disabled{cursor:default}
+.num{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.num input{font-size:22px;padding:12px 14px;border-radius:12px;border:2px solid var(--edge);width:220px;color:var(--ink)}
+.num input:focus{outline:none;border-color:var(--b)}
+.num .u{font-size:20px;font-weight:700}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:16px;min-height:48px;background:var(--ink);color:#fff}
+.btn.go{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.btn.lite{background:var(--soft);color:var(--ink)}
+.btn:focus-visible,.c:focus-visible,.topic:focus-visible,.mixed:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{margin-top:16px;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.6}
+.fb.hint{background:#fff7e0;border:1px solid #f2d48a}
+.fb.ok{background:#e6f6ee;border:1px solid #9fd8b8}
+.fb.no{background:#fdecec;border:1px solid #f1b0b0}
+.fb h3{margin:0 0 4px;font-size:17px}
+.sol div{margin:2px 0}
+.rnote{font-size:14px;color:var(--muted);margin:10px 0 0}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+.streak{display:flex;gap:6px;align-items:center}
+.streak i{width:14px;height:14px;border-radius:50%;background:var(--soft);border:2px solid var(--edge)}
+.streak i.on{background:var(--g);border-color:var(--g)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.12;margin:0 .1em}
+.fr i{font-style:normal;padding:0 .15em}
+.fr i:first-child{border-bottom:.08em solid currentColor}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--g);color:#fff;font-weight:800;padding:12px 22px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.foot{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.7)}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.big{width:96px;height:96px}.ch{grid-template-columns:minmax(0,1fr)}.num input{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const f=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const M='−';
+const neg=s=>M+s;
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const t1=x=>(Math.round(x*10)/10).toFixed(1);
+const t4=x=>x.toFixed(4);
+const S=Math.sin,C=Math.cos;
+function frac(n,d){ // signed fraction html
+  if(d<0){n=-n;d=-d} const g=gcd(n,d);n/=g;d/=g;
+  const s=n<0?M:'';n=Math.abs(n);return d===1?s+n:s+f(n,d)}
+function piStr(n,d){ // (n/d)π
+  if(n===0)return '0'; if(d<0){n=-n;d=-d} const g=gcd(n,d);n/=g;d/=g;
+  const s=n<0?M:'';n=Math.abs(n);const top=(n===1?'':n)+'π';return s+(d===1?top:f(top,d))}
+const angRad=dg=>piStr(dg,180);
+/* exact values */
+const EX={'0':[0,'0'],'1':[1,'1'],'-1':[-1,M+'1'],'1/2':[.5,f(1,2)],'-1/2':[-.5,neg(f(1,2))],
+'r2/2':[Math.SQRT2/2,f('√2',2)],'-r2/2':[-Math.SQRT2/2,neg(f('√2',2))],'r3/2':[Math.sqrt(3)/2,f('√3',2)],'-r3/2':[-Math.sqrt(3)/2,neg(f('√3',2))],
+'r3':[Math.sqrt(3),'√3'],'-r3':[-Math.sqrt(3),M+'√3'],'r3/3':[Math.sqrt(3)/3,f('√3',3)],'-r3/3':[-Math.sqrt(3)/3,neg(f('√3',3))],
+'2':[2,'2'],'-2':[-2,M+'2'],'2r3/3':[2/Math.sqrt(3),f('2√3',3)],'-2r3/3':[-2/Math.sqrt(3),neg(f('2√3',3))],'r2':[Math.SQRT2,'√2'],'-r2':[-Math.SQRT2,M+'√2'],'U':[NaN,'undefined']};
+const key=v=>{if(!isFinite(v)||Math.abs(v)>1e6)return 'U';for(const k in EX)if(k!=='U'&&Math.abs(EX[k][0]-v)<1e-6)return k;return null};
+const FN={sin:d=>S(rad(d)),cos:d=>C(rad(d)),tan:d=>Math.abs(C(rad(d)))<1e-9?Infinity:Math.tan(rad(d)),
+ csc:d=>Math.abs(S(rad(d)))<1e-9?Infinity:1/S(rad(d)),sec:d=>Math.abs(C(rad(d)))<1e-9?Infinity:1/C(rad(d)),cot:d=>Math.abs(S(rad(d)))<1e-9?Infinity:C(rad(d))/S(rad(d))};
+const SPEC=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+const outs=fn=>[...new Set(SPEC.map(d=>key(FN[fn](d))))];
+function mc(correct,pool,n=3){ // correct html, pool of html strings
+  const ds=[];for(const p of pool){if(p!==correct&&!ds.includes(p))ds.push(p);if(ds.length===n)break}
+  const choices=shuf([correct,...ds]);return {type:'mc',choices,ans:choices.indexOf(correct)}}
+const quad=d=>{d=((d%360)+360)%360;return d<90?'I':d<180?'II':d<270?'III':'IV'};
+const refA=d=>{d=((d%360)+360)%360;return d<=90?d:d<=180?180-d:d<=270?d-180:360-d};
+
+/* ---------- generators ---------- */
+const G={};
+G.radians=[
+()=>{const d=pick([15,30,45,60,75,120,135,150,210,225,240,270,300,315,330]);const c=angRad(d);
+ const pool=shuf([angRad(d+30),angRad(d+45),angRad(Math.abs(360-d)||90),angRad(Math.abs(d-30)||45),piStr(180,d)]);
+ return {q:`Express ${d}° in radian measure.`,...mc(c,pool),hint:`Multiply degrees by ${f('π','180')} and reduce.`,sol:[`${d} · ${f('π','180')} = ${c}`]}},
+()=>{const d=pick([30,45,60,120,135,150,210,225,240,300,315,330,390,420]);
+ return {q:`Convert ${angRad(d)} radians to degrees.`,type:'num',ans:d,unit:'°',hint:`Multiply by ${f('180°','π')}. The π's cancel.`,sol:[`${angRad(d)} · ${f('180°','π')} = ${d}°`]}},
+()=>{const r=R(3,15),th=pick([1.2,1.5,1.8,2,2.4,2.5,3,3.2]);
+ return {q:`A circle has a radius of ${r} cm. How long is the arc cut off by a central angle of ${th} radians?`,type:'num',ans:r*th,unit:'cm',hint:`Use s = rθ with θ in radians.`,sol:[`s = rθ = ${r}(${th}) = ${t1(r*th)} cm`]}},
+()=>{const r=R(4,12),th=pick([1.5,2,2.5,3,0.5,1.25]);const s=r*th;
+ return {q:`An arc ${s} inches long lies on a circle with radius ${r} inches. Find the central angle in radians.`,type:'num',ans:th,unit:'rad',hint:`s = rθ, so θ = ${f('s','r')}.`,sol:[`θ = ${f(s,r)} = ${th} radians`]}},
+()=>{const r=R(4,12),d=pick([60,90,120,135,150,45]);const s=r*rad(d);
+ return {q:`A circle has a radius of ${r} m. Find the arc length for a central angle of ${d}°. Round to the nearest tenth.`,type:'num',ans:s,unit:'m',hint:`Convert ${d}° to radians first, then use s = rθ.`,sol:[`${d}° = ${angRad(d)}`,`s = ${r} · ${angRad(d)} ≈ ${t1(s)} m`]}},
+];
+G.unit=[
+()=>{const fn=pick(['sin','cos','tan','sin','cos','sec','csc']);let d=pick(SPEC.filter(x=>x%90));const shift=pick([0,0,-360,360]);const shown=d+shift;
+ const k=key(FN[fn](d));const asRad=Math.random()<.45;const ang=asRad?angRad(shown):shown+'°';
+ const o=outs(fn).filter(x=>x);const pool=shuf(o.filter(x=>x!==k&&x!=='-'+k&&k!=='-'+x).map(x=>EX[x][1]));
+ const flip=k.startsWith('-')?k.slice(1):'-'+k;if(EX[flip])pool.unshift(EX[flip][1]);
+ return {q:`Find the exact value of ${fn}(${ang}).`,...mc(EX[k][1],pool),
+ hint:`${shift?`First find a coterminal angle between 0° and 360°. `:''}Find the reference angle, then decide the sign from the quadrant.`,
+ sol:[shift?`${shown}° is coterminal with ${d}°.`:`${asRad?angRad(d)+' = '+d+'°. ':''}`,`${d}° is in Quadrant ${quad(d)} with reference angle ${refA(d)}°.`,`${fn}(${ang}) = ${EX[k][1]}`]}},
+()=>{const d=pick(SPEC.filter(x=>x%90));const cx=key(C(rad(d))),sy=key(S(rad(d)));const P=(a,b)=>`(${EX[a][1]}, ${EX[b][1]})`;
+ const fl=k=>k.startsWith('-')?k.slice(1):'-'+k;const asRad=Math.random()<.5;
+ const pool=shuf([P(sy,cx),P(fl(cx),sy),P(cx,fl(sy)),P(fl(cx),fl(sy)),P(fl(sy),fl(cx))]);
+ return {q:`What are the coordinates of the point on the unit circle at ${asRad?angRad(d):d+'°'}?`,...mc(P(cx,sy),pool),hint:`The point is (cos θ, sin θ). Check the signs for the quadrant.`,sol:[`${d}° is in Quadrant ${quad(d)}, reference angle ${refA(d)}°.`,`(cos, sin) = ${P(cx,sy)}`]}},
+()=>{const d=pick([100,110,125,140,155,165,200,215,230,250,285,300,310,335,345]);
+ return {q:`Find the reference angle for ${d}°.`,type:'num',ans:refA(d),unit:'°',hint:`It is the acute angle to the x-axis. QII: 180° − θ. QIII: θ − 180°. QIV: 360° − θ.`,sol:[`${d}° is in Quadrant ${quad(d)}.`,`Reference angle = ${refA(d)}°`]}},
+()=>{const Q4=['I','II','III','IV'];const qi=R(0,3);const sg={sin:[1,1,-1,-1],cos:[1,-1,-1,1],tan:[1,-1,1,-1]};
+ const fam=shuf(['sin','cos','tan']).slice(0,2);const nm={sin:['sin','csc'],cos:['cos','sec'],tan:['tan','cot']};
+ const cond=fam.map(F=>`${pick(nm[F])} θ is ${sg[F][qi]>0?'positive':'negative'}`);
+ const where=F=>Q4.filter((_,i)=>sg[F][i]===sg[F][qi]).join(' and ');
+ return {q:`If ${cond[0]} and ${cond[1]}, in which quadrant does θ terminate?`,...mc('Quadrant '+Q4[qi],Q4.map(x=>'Quadrant '+x)),
+ hint:`All Students Take Calculus: All positive in I, Sine in II, Tangent in III, Cosine in IV. Reciprocals share signs.`,
+ sol:[`${fam[0]} sign matches in Quadrants ${where(fam[0])}.`,`${fam[1]} sign matches in Quadrants ${where(fam[1])}.`,`Both: Quadrant ${Q4[qi]}`]}},
+];
+G.inverse=[
+()=>{const fn=pick(['arcsin','arccos','arctan']);
+ const vals={arcsin:['1/2','-1/2','r2/2','-r2/2','r3/2','-r3/2','1','-1'],arccos:['1/2','-1/2','r2/2','-r2/2','r3/2','-r3/2','0','-1'],arctan:['1','-1','r3','-r3','r3/3','-r3/3']}[fn];
+ const k=pick(vals),v=EX[k][0];const a=Math.round(deg(fn==='arcsin'?Math.asin(v):fn==='arccos'?Math.acos(v):Math.atan(v)));
+ const alt=[...new Set([a<0?a+360:360-a,180-a,-a,a+180,a-180,90-a,a+90])].filter(x=>x!==a&&x!==0);
+ const range={arcsin:`${M}${f('π',2)} to ${f('π',2)}`,arccos:`0 to π`,arctan:`${M}${f('π',2)} to ${f('π',2)}`}[fn];
+ return {q:`Find the exact value of ${fn}(${EX[k][1]}) in radians.`,...mc(angRad(a),shuf(alt.map(angRad))),hint:`${fn} only gives angles from ${range}.`,sol:[`Range of ${fn}: ${range}.`,`The angle in that range is ${angRad(a)} (${a}°).`]}},
+()=>{const T=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);const [o,a,h]=shuf([0,1]).map(i=>T[i]).concat(T[2]);
+ const inner=pick(['sin','cos','tan']);const ratio={sin:[o,h],cos:[a,h],tan:[o,a]};const outer=pick(['sin','cos','tan'].filter(x=>x!==inner));
+ const c=f(...ratio[outer]);const pool=shuf([f(a,o),f(h,o),f(h,a),f(...ratio[inner]),...Object.values(ratio).map(r=>f(...r))]);
+ return {q:`Assuming Quadrant I, evaluate ${outer}(${inner}<sup>${M}1</sup> ${f(...ratio[inner])}).`,...mc(c,pool),hint:`Draw a right triangle where ${inner} = ${f(...ratio[inner])}. Find the missing side with a² + b² = c².`,sol:[`Opposite ${o}, adjacent ${a}, hypotenuse ${h}.`,`${outer} = ${c}`]}},
+()=>{const d=pick([30,45,60]);const fn=pick(['sin','cos']);const inv=pick(['sin','cos','tan'].filter(x=>x!==fn));const v=key(FN[inv](d));const k=key(FN[fn](d));
+ const pool=shuf(['1/2','r2/2','r3/2','1','r3'].filter(x=>x!==k).map(x=>EX[x][1]));
+ return {q:`Find the exact value of ${fn}(${inv}<sup>${M}1</sup> ${EX[v][1]}).`,...mc(EX[k][1],pool),hint:`First find the angle whose ${inv} is ${EX[v][1]}.`,sol:[`${inv}<sup>${M}1</sup> ${EX[v][1]} = ${d}°`,`${fn} ${d}° = ${EX[k][1]}`]}},
+];
+const BANK=[['sin θ · csc θ','1','sin θ · '+f(1,'sin θ')+' = 1'],['cos θ · tan θ','sin θ','cos θ · '+f('sin θ','cos θ')+' = sin θ'],[f('tan θ','sec θ'),'sin θ',f('sin θ','cos θ')+' · cos θ = sin θ'],
+[f('cot θ','csc θ'),'cos θ',f('cos θ','sin θ')+' · sin θ = cos θ'],[f('sin θ','tan θ'),'cos θ','sin θ · '+f('cos θ','sin θ')+' = cos θ'],['(1 − cos θ)(1 + cos θ)','sin²θ','1 − cos²θ = sin²θ'],
+['(1 + sin θ)(1 − sin θ)','cos²θ','1 − sin²θ = cos²θ'],['sec²θ − 1','tan²θ','From 1 + tan²θ = sec²θ'],['csc²θ − cot²θ','1','From 1 + cot²θ = csc²θ'],['(1 + tan²θ)cos²θ','1','sec²θ · cos²θ = 1'],
+['sin²θ + cos²θ + cot²θ','csc²θ','1 + cot²θ = csc²θ'],['csc θ · tan θ','sec θ',f(1,'sin θ')+' · '+f('sin θ','cos θ')+' = '+f(1,'cos θ')+' = sec θ'],['sin θ · cot θ','cos θ','sin θ · '+f('cos θ','sin θ')+' = cos θ'],[f('sec θ','csc θ'),'tan θ',f(1,'cos θ')+' · sin θ = tan θ']];
+const IDP=['1','sin θ','cos θ','tan θ','sec θ','csc θ','cot θ','sin²θ','cos²θ','tan²θ','csc²θ','sec²θ'];
+G.identities=[
+()=>{const [e,a,s]=pick(BANK);return {q:`Simplify: ${e}`,...mc(a,shuf(IDP)),hint:`Rewrite everything in terms of sin θ and cos θ, or use a Pythagorean identity.`,sol:[s]}},
+()=>{const pr=pick([['sin','cos'],['tan','cot'],['sec','csc']]);let a,c,x,b,d;do{a=R(1,3);c=R(1,3);x=pick([5,10,15,20,25]);b=pick([0,5,10,15,20,30]);d=90-(a+c)*x-b}while(d<0||d>60);
+ const t=(m,k)=>`${m===1?'':m}x${k?` + ${k}°`:''}`;
+ return {q:`If ${pr[0]}(${t(a,b)}) = ${pr[1]}(${t(c,d)}), find x.`,type:'num',ans:x,unit:'°',hint:`Cofunctions are equal when their angles add to 90°.`,sol:[`(${t(a,b)}) + (${t(c,d)}) = 90°`,`${a+c}x + ${b+d}° = 90°`,`x = ${x}°`]}},
+];
+const TR=[[3,4,5],[5,12,13],[8,15,17]];
+G.sum=[
+()=>{const typ=pick(['sin−','sin+','cos−','cos+']);let A,B;do{A=R(4,16)*5;B=R(2,A/5-1)*5}while(A+B>=180);
+ const e={'sin−':`sin ${A}° cos ${B}° − cos ${A}° sin ${B}°`,'sin+':`sin ${A}° cos ${B}° + cos ${A}° sin ${B}°`,'cos−':`cos ${A}° cos ${B}° + sin ${A}° sin ${B}°`,'cos+':`cos ${A}° cos ${B}° − sin ${A}° sin ${B}°`}[typ];
+ const opts={'sin−':`sin ${A-B}°`,'sin+':`sin ${A+B}°`,'cos−':`cos ${A-B}°`,'cos+':`cos ${A+B}°`};
+ return {q:`Write as a single trig function: ${e}`,...mc(opts[typ],shuf(Object.values(opts))),hint:`sin(A ± B) = sin A cos B ± cos A sin B. cos(A ± B) = cos A cos B ∓ sin A sin B (the sign flips).`,sol:[`This matches ${typ[0]==='s'?'sin':'cos'}(A ${typ[3]==='−'?'−':'+'} B) with A = ${A}°, B = ${B}°.`,`= ${opts[typ]}`]}},
+()=>{const [o1,a1,h1]=pick(TR),[o2,a2,h2]=pick(TR);const giveA=pick(['sin','cos']),giveB=pick(['sin','cos']);
+ const sa=[o1,h1],ca=[a1,h1],sb=[o2,h2],cb=[a2,h2];const D=h1*h2;
+ const vals={'sin(a + b)':o1*a2+a1*o2,'sin(a − b)':o1*a2-a1*o2,'cos(a + b)':a1*a2-o1*o2,'cos(a − b)':a1*a2+o1*o2};const want=pick(Object.keys(vals));
+ const correct=frac(vals[want],D);const pool=shuf([...Object.values(vals).map(v=>frac(v,D)),frac(-vals[want],D),frac(o1*o2+a1*a2+1,D)]);
+ const exp={'sin(a + b)':`sin a cos b + cos a sin b`,'sin(a − b)':`sin a cos b − cos a sin b`,'cos(a + b)':`cos a cos b − sin a sin b`,'cos(a − b)':`cos a cos b + sin a sin b`}[want];
+ return {q:`If ${giveA} a = ${f(...(giveA==='sin'?sa:ca))} and ${giveB} b = ${f(...(giveB==='sin'?sb:cb))}, with a and b in Quadrant I, find ${want}.`,...mc(correct,pool),
+ hint:`Use right triangles to find the missing sin or cos of each angle, then use ${want} = ${exp}.`,sol:[`sin a = ${f(...sa)}, cos a = ${f(...ca)}, sin b = ${f(...sb)}, cos b = ${f(...cb)}`,`${want} = ${exp} = ${correct}`]}},
+()=>{const [o,a,h]=pick(TR);const q2=Math.random()<.5;const s=o,c=q2?-a:a;const given=pick(['sin','cos']);const want=pick(['sin 2A','cos 2A']);
+ const v=want==='sin 2A'?[2*s*c,h*h]:[c*c-s*s,h*h];const correct=frac(...v);
+ const pool=shuf([frac(-v[0],v[1]),frac(want==='sin 2A'?c*c-s*s:2*s*c,h*h),frac(2*s,h),frac(2*Math.abs(c),h),frac(s*s+c*c+1,h*h)]);
+ return {q:`If ${given==='sin'?`sin A = ${frac(s,h)}`:`cos A = ${frac(c,h)}`} and A is in Quadrant ${q2?'II':'I'}, find ${want}.`,...mc(correct,pool),
+ hint:`Find the other ratio with a right triangle (watch the sign in QII). sin 2A = 2 sin A cos A. cos 2A = cos²A − sin²A.`,
+ sol:[`sin A = ${frac(s,h)}, cos A = ${frac(c,h)}`,want==='sin 2A'?`sin 2A = 2 · ${frac(s,h)} · ${frac(c,h)} = ${correct}`:`cos 2A = ${frac(c*c,h*h)} − ${frac(s*s,h*h)} = ${correct}`]}},
+()=>{const ang=pick([15,75,105]);const fn=pick(['sin','cos']);const P=f('√6 + √2',4),Mn=f('√6 − √2',4),N=f('√2 − √6',4),NP=neg(f('√6 + √2',4));
+ const tab={sin15:Mn,cos15:P,sin75:P,cos75:Mn,sin105:P,cos105:N};const split={15:'45° − 30°',75:'45° + 30°',105:'60° + 45°'}[ang];
+ return {q:`Find the exact value of ${fn} ${ang}°.`,...mc(tab[fn+ang],shuf([P,Mn,N,NP])),hint:`Write ${ang}° = ${split} and use the ${fn} sum or difference formula.`,sol:[`${ang}° = ${split}`,`${fn} ${ang}° = ${tab[fn+ang]}`]}},
+];
+const EQ=[['sin','2 sin x − 1 = 0','1/2'],['sin','2 sin x + 1 = 0','-1/2'],['sin','2 sin x − √3 = 0','r3/2'],['sin','2 sin x + √3 = 0','-r3/2'],['sin','√2 sin x − 1 = 0','r2/2'],['sin','√2 sin x + 1 = 0','-r2/2'],['sin','sin x + 1 = 0','-1'],
+['cos','2 cos x − 1 = 0','1/2'],['cos','2 cos x + 1 = 0','-1/2'],['cos','2 cos x − √3 = 0','r3/2'],['cos','2 cos x + √3 = 0','-r3/2'],['cos','√2 cos x + 1 = 0','-r2/2'],['cos','√2 cos x − 1 = 0','r2/2'],
+['tan','tan x − 1 = 0','1'],['tan','tan x + 1 = 0','-1'],['tan','tan x − √3 = 0','r3'],['tan','tan x + √3 = 0','-r3'],['tan','√3 tan x − 1 = 0','r3/3'],['tan','√3 tan x + 1 = 0','-r3/3']];
+G.equations=[
+()=>{const [fn,eq,k]=pick(EQ);const half=Math.random()<.35;const lim=half?180:359;const dom=SPEC.filter(d=>d<=lim);
+ const solv=(F,K)=>dom.filter(d=>key(FN[F](d))===K);const set=s=>s.length?s.map(d=>d+'°').join(', '):'no solution';
+ const sol=solv(fn,k);if(!sol.length)throw 0;const flip=k.startsWith('-')?k.slice(1):'-'+k,other0=0;const other=fn==='sin'?'cos':fn==='cos'?'sin':'tan';
+ const r0=refA(sol[0]);const QA=[r0,180-r0,180+r0,360-r0].filter((d,i,a)=>d<=lim&&a.indexOf(d)===i);
+ const combos=[];QA.forEach((x,i)=>{combos.push([x]);QA.slice(i+1).forEach(y=>combos.push([x,y]))});
+ const alts=[30,45,60,90].filter(x=>x!==r0).flatMap(r=>{const A=[r,180-r,180+r,360-r].filter((d,i,a)=>d<=lim&&a.indexOf(d)===i);return [A.slice(0,2),A.slice(0,1)]});
+ const pool=[set(solv(fn,flip)),set(solv(other,k)),...shuf(combos.map(set)),...shuf(alts.map(set))];
+ return {q:`Solve ${eq} for 0° ≤ x ${half?'≤ 180°':'< 360°'}.`,...mc(set(sol),pool),hint:`Isolate ${fn} x, find the reference angle, then find every quadrant in the interval where ${fn} has that sign.`,
+ sol:[`${fn} x = ${EX[k][1]}`,`Reference angle ${refA(sol[0])}°`,`x = ${set(sol)}`]}},
+];
+const BV=[[1,1],[2,1],[3,1],[4,1],[1,2],[1,3]],AV=[1,2,3,4,.5];
+const bx=([n,d])=>n===1&&d===1?'x':d===1?n+'x':f('x',d);
+G.graphs=[
+()=>{const A=pick(AV)*pick([1,-1]),B=pick(BV),fn=pick(['sin','cos']);const As=A===.5?f(1,2):A===-.5?neg(f(1,2)):A===1?'':A===-1?M:String(A).replace('-',M);
+ const ask=pick(['amp','per']);const per=piStr(2*B[1],B[0]);const amp=Math.abs(A)===.5?f(1,2):String(Math.abs(A));
+ if(ask==='amp')return {q:`What is the amplitude of y = ${As}${fn} ${bx(B)}?`,...mc(amp,shuf([As||'1',piStr(2*B[1],B[0]),String(B[0]===1?2:B[0]),String(Math.abs(A)*2),'1','2','3','4',f(1,2)].map(x=>x===M?M+'1':x))),hint:`Amplitude is |a|, the absolute value of the number in front.`,sol:[`a = ${As||'1'}`,`Amplitude = |a| = ${amp}`]};
+ return {q:`What is the period of y = ${As}${fn} ${bx(B)}?`,...mc(per,shuf([piStr(2*B[0],B[1]),piStr(B[1],B[0]),'2π',piStr(4*B[1],B[0]),piStr(2*B[1],3*B[0])])),hint:`Period = ${f('2π','b')}, where b is the number multiplying x.`,sol:[`b = ${B[1]===1?B[0]:f(1,B[1])}`,`Period = ${f('2π','b')} = ${per}`]}},
+()=>{const b=pick([2,3,4]);const c=pick([[1,1],[1,2],[1,4],[1,3]]);const sign=pick(['−','+']);const fn=pick(['sin','cos']);
+ const cs=piStr(...c);const sh=piStr(c[0],c[1]*b);const dir=sign==='−'?'right':'left';const odir=dir==='right'?'left':'right';
+ return {q:`What is the horizontal shift of y = ${fn}(${b}x ${sign} ${cs})?`,...mc(`${sh} ${dir}`,shuf([`${sh} ${odir}`,`${cs} ${dir}`,`${cs} ${odir}`])),hint:`Factor out the ${b}: ${fn} ${b}(x ${sign} ?). Minus means right, plus means left.`,sol:[`${fn}(${b}x ${sign} ${cs}) = ${fn} ${b}(x ${sign} ${sh})`,`Shift ${sh} to the ${dir}`]}},
+()=>{const a=pick([2,3,4,5]),B=pick(BV.filter(x=>!(x[0]===1&&x[1]===1)));const fn=pick(['sin','cos']);const per=piStr(2*B[1],B[0]);
+ const c=`y = ${a} ${fn} ${bx(B)}`;const B2=[B[1],B[0]];
+ return {q:`A ${fn==='sin'?'sine':'cosine'} curve has amplitude ${a} and period ${per}. Which equation matches?`,...mc(c,shuf([`y = ${a} ${fn} ${bx(B2)}`,`y = ${B[0]===1?2:B[0]} ${fn} ${a}x`,`y = ${a} ${fn} ${bx([B[0]*2,B[1]])}`,`y = ${a*2} ${fn} ${bx(B)}`,`y = ${a} ${fn==='sin'?'cos':'sin'} ${bx(B)}`,`y = ${a+1} ${fn} ${bx(B2)}`])),hint:`Set ${f('2π','b')} equal to the period and solve for b.`,sol:[`${f('2π','b')} = ${per}, so b = ${B[1]===1?B[0]:f(1,B[1])}`,c]}},
+()=>{const fn=pick(['tan','sec','csc','cot']);const bad={tan:[90,270],sec:[90,270],csc:[0,180],cot:[0,180]}[fn];const c=angRad(pick(bad));
+ const goods=SPEC.filter(d=>d<360&&!bad.includes(d)&&!(bad[0]===0&&d===0)&&d%45===0&&d!==0).map(angRad);
+ return {q:`Which value of x is <u>not</u> in the domain of y = ${fn} x?`,...mc(c,shuf(goods)),hint:`${fn} is undefined where its denominator is 0. ${fn==='tan'||fn==='sec'?'Its denominator is cos x.':'Its denominator is sin x.'}`,sol:[`${fn} x has ${fn==='tan'||fn==='sec'?'cos x':'sin x'} in the denominator.`,`It is 0 at ${bad.map(angRad).join(' and ')}, so ${c} is not allowed.`]}},
+];
+G.sines=[
+()=>{let A,B;do{A=R(6,16)*5;B=R(6,16)*5}while(A+B>=160||A===B);const a=R(6,20),Cc=180-A-B;const b=a*S(rad(B))/S(rad(A));
+ return {q:`In △ABC, ∠A = ${A}°, ∠B = ${B}°, and a = ${a}. Find b to the nearest tenth.`,type:'num',ans:b,hint:`You know the pair ∠A and a. Use ${f('b','sin B')} = ${f('a','sin A')}.`,sol:[`b = ${f(`${a} sin ${B}°`,`sin ${A}°`)} = ${f(t4(a*S(rad(B))),t4(S(rad(A))))}`,`b ≈ ${t1(b)}`]}},
+()=>{let A,B;do{A=R(6,16)*5;B=R(6,16)*5}while(A+B>=160);const Cc=180-A-B;const b=R(8,22);const c=b*S(rad(Cc))/S(rad(B));
+ return {q:`In △ABC, ∠A = ${A}°, ∠B = ${B}°, and b = ${b}. Find c to the nearest tenth.`,type:'num',ans:c,hint:`Find ∠C first (angles add to 180°), then use the Law of Sines with the pair ∠B and b.`,sol:[`∠C = 180° − ${A}° − ${B}° = ${Cc}°`,`c = ${f(`${b} sin ${Cc}°`,`sin ${B}°`)} ≈ ${t1(c)}`]}},
+()=>{const A=pick([25,30,35,40,45,50]);const b=R(10,20);const h=b*S(rad(A));let cs=pick([0,1,2]),a;
+ if(cs===0){a=Math.floor(h-0.3);if(a<2){cs=1}} if(cs===2){const lo=Math.ceil(h+0.3),hi=b-1;if(lo<=hi)a=R(lo,hi);else cs=1} if(cs===1)a=b+R(0,6);
+ const n=cs;return {q:`How many triangles can be made with ∠A = ${A}°, a = ${a}, and b = ${b}?`,...mc(String(n),['0','1','2','3']),hint:`Find the height h = b sin A. Compare a with h and with b.`,
+ sol:[`h = ${b} sin ${A}° ≈ ${t1(h)}`,n===0?`a = ${a} < h, so side a can't reach: 0 triangles.`:n===2?`h < a = ${a} < b = ${b}: 2 triangles.`:`a = ${a} ≥ b = ${b}: 1 triangle.`]}},
+()=>{const A=pick([35,40,45,50,55,60,65]);const b=R(6,12),a=b+R(2,8);const B=deg(Math.asin(b*S(rad(A))/a));
+ return {q:`In △ABC, a = ${a}, b = ${b}, and ∠A = ${A}°. Find ∠B to the nearest tenth of a degree.`,type:'num',ans:B,unit:'°',hint:`Use ${f('sin B','b')} = ${f('sin A','a')}. Since a ≥ b, there is only one triangle.`,sol:[`sin B = ${f(`${b} sin ${A}°`,a)} ≈ ${t4(b*S(rad(A))/a)}`,`B ≈ ${t1(B)}°`,`(180° − ${t1(B)}° is too big to fit with ${A}°.)`]}},
+()=>{const b=R(5,16),c=R(5,16),A=pick([30,40,50,60,75,110,120,135,150]);const ar=.5*b*c*S(rad(A));
+ return {q:`Find the area of a triangle with b = ${b}, c = ${c}, and ∠A = ${A}°. Round to the nearest tenth.`,type:'num',ans:ar,unit:'sq units',hint:`Area = ${f(1,2)}bc sin A, using the angle between the two sides.`,sol:[`Area = ${f(1,2)}(${b})(${c}) sin ${A}°`,`= ${b*c/2}(${t4(S(rad(A)))}) ≈ ${t1(ar)}`]}},
+];
+G.cosines=[
+()=>{const a=R(4,15),b=R(4,15),Cg=R(4,24)*5;const c=Math.sqrt(a*a+b*b-2*a*b*C(rad(Cg)));
+ return {q:`In △ABC, a = ${a}, b = ${b}, and ∠C = ${Cg}°. Find c to the nearest tenth.`,type:'num',ans:c,hint:`SAS: c² = a² + b² − 2ab cos C.`,sol:[`c² = ${a*a} + ${b*b} − ${2*a*b} cos ${Cg}°`,`c² ≈ ${t1(c*c)}`,`c ≈ ${t1(c)}`]}},
+()=>{let a,b,c;do{a=R(4,12);b=R(a,14);c=R(b,a+b-1)}while(c===b&&b===a);const Cg=deg(Math.acos((a*a+b*b-c*c)/(2*a*b)));
+ return {q:`A triangle has sides ${a}, ${b}, and ${c}. Find its largest angle to the nearest tenth of a degree.`,type:'num',ans:Cg,unit:'°',hint:`The largest angle is across from the longest side. Use cos C = ${f('a² + b² − c²','2ab')}.`,sol:[`cos C = ${f(`${a*a} + ${b*b} − ${c*c}`,2*a*b)} = ${f(a*a+b*b-c*c,2*a*b)} ≈ ${t4((a*a+b*b-c*c)/(2*a*b))}`,`C ≈ ${t1(Cg)}°`]}},
+()=>{const p=R(20,80),q=R(20,80),Cg=R(6,30)*5;const d=Math.sqrt(p*p+q*q-2*p*q*C(rad(Cg)));const who=pick(['Maya','Jordan','Luis','Ava','Sam']);
+ return {q:`${who} stands ${p} yards from one tree and ${q} yards from another. The angle between the lines of sight to the trees is ${Cg}°. How far apart are the trees, to the nearest tenth?`,type:'num',ans:d,unit:'yd',hint:`You know two sides and the angle between them (SAS). Use the Law of Cosines.`,sol:[`d² = ${p}² + ${q}² − 2(${p})(${q}) cos ${Cg}°`,`d² ≈ ${t1(d*d)}`,`d ≈ ${t1(d)} yards`]}},
+()=>{let a,b,c;do{a=R(5,13);b=R(5,13);c=R(5,13)}while(a+b<=c||a+c<=b||b+c<=a);const s=(a+b+c)/2;const ar=Math.sqrt(s*(s-a)*(s-b)*(s-c));
+ return {q:`Use Heron’s formula to find the area of a triangle with sides ${a}, ${b}, and ${c}. Round to the nearest tenth.`,type:'num',ans:ar,unit:'sq units',hint:`s = ${f('a + b + c',2)}, then Area = √(s(s − a)(s − b)(s − c)).`,sol:[`s = ${f(a+b+c,2)} = ${s}`,`Area = √(${s}(${s-a})(${s-b})(${s-c})) ≈ ${t1(ar)}`]}},
+];
+const TOP=[['radians','Radians & arc length'],['unit','Unit circle & exact values'],['inverse','Inverse trig'],['identities','Identities'],['sum','Sum & double angle'],['equations','Trig equations'],['graphs','Graphs'],['sines','Law of Sines'],['cosines','Law of Cosines']];
+const NAME=Object.fromEntries(TOP);
+const NEED=5;
+
+/* ---------- state ---------- */
+let P={};try{P=JSON.parse(localStorage.getItem('trigPractice')||'{}')}catch(e){}
+TOP.forEach(([k])=>P[k]=P[k]||{streak:0,done:0,right:0,m:false});
+const save=()=>{try{localStorage.setItem('trigPractice',JSON.stringify(P))}catch(e){}};
+let cur=null,mode=null,tries=0,finished=false,resetArm=false;
+const app=$('#app');
+
+function home(){
+  mode=null;const m=TOP.filter(([k])=>P[k].m).length;const C2=2*Math.PI*48;
+  app.innerHTML=`<div class="top"><button class="brand" id="hm">Trig Final Practice</button><span class="pill">${m} of ${TOP.length} mastered</span></div>
+  <div class="hero"><div><h1>Practice for the final</h1><p>Pick a topic. Every question is new. Get ${NEED} right in a row on the first try to master it. Wrong answers get a hint, then a worked solution.</p></div>
+  <div class="big"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="48"/><circle class="fg" cx="60" cy="60" r="48" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-m/TOP.length)}"/></svg><span>${m}/${TOP.length}<small>mastered</small></span></div></div>
+  <button class="mixed" id="mix">Mixed review <span>Pulls from the topics you haven’t mastered yet</span></button>
+  <div class="grid">${TOP.map(([k,n])=>{const p=P[k];return `<button class="topic ${p.m?'m':''}" data-k="${k}"><div class="h"><b>${n}</b>${p.m?'<span class="badge">Mastered</span>':`<span class="fin">${p.done?p.right+' / '+p.done+' first try':'Not started'}</span>`}</div><div class="bar"><i style="width:${p.m?100:Math.min(p.streak,NEED)/NEED*100}%"></i></div></button>`}).join('')}</div>
+  <div class="foot"><span>Progress is saved on this device only.</span><button class="btn ghost" id="rs">${resetArm?'Tap again to erase all progress':'Reset progress'}</button></div>`;
+  app.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{mode=b.dataset.k;ask()});
+  $('#mix').onclick=()=>{mode='mixed';ask()};
+  $('#rs').onclick=()=>{if(resetArm){TOP.forEach(([k])=>P[k]={streak:0,done:0,right:0,m:false});save();resetArm=false}else resetArm=true;home()};
+  $('#hm').onclick=home;
+}
+function pickTopic(){if(mode!=='mixed')return mode;const open=TOP.filter(([k])=>!P[k].m).map(x=>x[0]);return pick(open.length?open:TOP.map(x=>x[0]))}
+function ask(){const t=pickTopic();let q;for(let i=0;i<20;i++){try{q=pick(G[t])();if(q.type==='num'||(q.choices.length===4&&q.ans>=0))break}catch(e){q=null}}
+  cur={...q,topic:t};tries=0;finished=false;render()}
+function render(fb){
+  const q=cur,p=P[q.topic];
+  app.innerHTML=`<div class="top"><button class="brand" id="hm">Trig Final Practice</button><span class="pill">${mode==='mixed'?'Mixed review':NAME[q.topic]}</span>
+  <span class="streak" title="Streak">${[...Array(NEED)].map((_,i)=>`<i class="${p.m||i<p.streak?'on':''}"></i>`).join('')}</span></div>
+  <div class="card"><div class="qh"><span>${NAME[q.topic]}</span>${p.m?'<em>Mastered</em>':`<span>Streak ${p.streak} / ${NEED}</span>`}</div>
+  <div class="q">${q.q}</div>
+  ${q.type==='mc'?`<div class="ch">${q.choices.map((c,i)=>`<button class="c" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${c}</span></button>`).join('')}</div>`
+   :`<form class="num" id="nf"><input id="ni" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer">${q.unit?`<span class="u">${q.unit}</span>`:''}<button class="btn" type="submit">Check</button></form><p class="rnote">Round to the nearest tenth unless the answer is a whole number.</p>`}
+  <div id="fb">${fb||''}</div>
+  <div class="nav"><button class="btn lite" id="bk">All topics</button>${finished?'<button class="btn go" id="nx">Next question →</button>':''}</div></div>`;
+  $('#hm').onclick=home;$('#bk').onclick=home;
+  if(finished){$('#nx').onclick=ask;$('#nx').focus()}
+  if(q.type==='mc')app.querySelectorAll('.c').forEach(b=>b.onclick=()=>answer(+b.dataset.i,b));
+  else{const fm=$('#nf');fm.onsubmit=e=>{e.preventDefault();const v=parseFloat($('#ni').value.replace(/[^0-9.\-−]/g,'').replace('−','-'));if(isNaN(v))return;answer(v)};if(!finished)$('#ni').focus()}
+}
+function answer(v,btn){
+  if(finished)return;const q=cur;const ok=q.type==='mc'?v===q.ans:Math.abs(v-q.ans)<=0.1+1e-9||Math.abs(v-Math.round(q.ans*10)/10)<1e-9;
+  tries++;const solHtml=`<div class="sol">${q.sol.filter(Boolean).map(s=>`<div>${s}</div>`).join('')}</div>`;
+  const ansTxt=q.type==='mc'?q.choices[q.ans]:`${Number.isInteger(q.ans)?q.ans:t1(q.ans)}${q.unit?' '+q.unit:''}`;
+  let fb;
+  if(ok||tries>=2){finished=true;const p=P[q.topic];p.done++;const first=ok&&tries===1;
+    if(first){p.right++;p.streak++;if(p.streak>=NEED&&!p.m){p.m=true;toast(`${NAME[q.topic]} mastered!`)}}else p.streak=0;save();
+    fb=ok?`<div class="fb ok"><h3>${tries===1?'Correct!':'Got it on the second try.'}</h3>${solHtml}</div>`:`<div class="fb no"><h3>The answer is ${ansTxt}</h3>${solHtml}</div>`;
+  }else fb=`<div class="fb hint"><h3>Not quite. Here’s a hint:</h3>${q.hint}</div>`;
+  render(fb);
+  if(q.type==='mc'){const bs=app.querySelectorAll('.c');if(btn&&!ok)bs[v].classList.add('bad');if(finished){bs.forEach(b=>b.disabled=true);bs[q.ans].classList.add('good')}if(!finished&&!ok)bs[v].classList.add('bad'),bs[v].disabled=true}
+  else if(!finished)$('#ni').value='';
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+home();
+window.__T={G,TOP};
+}
+</script>
+</body>
+</html>
